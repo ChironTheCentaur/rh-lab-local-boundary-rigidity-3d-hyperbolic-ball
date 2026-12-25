@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Local Boundary Rigidity of a Small 3D Hyperbolic Ball (Curved Background, Zero Named Hypotheses)
-  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of local boundary rigidity for a small 3D hyperbolic ball with zero remaining auxiliary named hypotheses: let g_0 = e^(2 mu) delta be the shifted upper-half-space model of 3D hyperbolic space H^3 (mu(x) = hypProfile(x_0) = -log(1 + x_0) on x_0 >= -1/2) and 0 < r < rho <= 1/4, R >= 2. There exists delta > 0 such that any smooth symmetric metric g on R^3 with inverse cometric G agreeing with G_0 = g_0^(-1) outside closedBall 0 r, C^18-within delta of G_0, and matching the Riemannian boundary distance function of g_0 on the sphere d(ball 0 rho) is isometric to g_0 via a smooth diffeomorphism Phi : R^3 -> R^3 fixing the exterior of closedBall 0 r (Phi^* g = g_0). Discharges near-hyperbolic convexity, non-trapping, absence of conjugate points, sphere first variation, ball lens rigidity, and semigeodesic gauge smallness unconditionally, paired with a non-trivial shear witness g != g_0 at the theorem''s own delta.'
+  name: Local Boundary and Lens Rigidity of a Small 3D Hyperbolic Ball (Curved Background, Zero Named Hypotheses)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of both local boundary rigidity AND local lens rigidity for a small 3D hyperbolic ball with zero remaining auxiliary named hypotheses: let g_0 = e^(2 mu) delta be the shifted upper-half-space model of 3D hyperbolic space H^3 (mu(x) = hypProfile(x_0) = -log(1 + x_0) on x_0 >= -1/2) and 0 < r < rho <= 1/4, R >= 2. There exists delta > 0 such that any smooth symmetric metric g on R^3 with inverse cometric G agreeing with G_0 = g_0^(-1) outside closedBall 0 r, C^18-within delta of G_0, and matching either (a) the Riemannian boundary distance function of g_0 on d(ball 0 rho) or (b) the geodesic lens data (scattering relation and travel times) of g_0 on the sphere ||x|| = rho is isometric to g_0 via a smooth diffeomorphism Phi : R^3 -> R^3 fixing the exterior of closedBall 0 r (Phi^* g = g_0). Both theorems are paired with non-trivial shear witnesses g != g_0 at the theorem''s own delta.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -25,7 +25,7 @@ sources:
   location: Journal of the American Mathematical Society 18 (2005), no. 4, 975-1003; doi:10.1090/S0894-0347-05-00494-7
   relationship: adapts
   author_endorsement: n/a
-  note: Adapts local boundary rigidity near a curved simple negatively curved background to a small 3D hyperbolic ball in the shifted upper-half-space model of H^3 with explicit C^18 smallness threshold delta > 0 and compactly supported perturbations inside closedBall 0 r (0 < r < rho <= 1/4).
+  note: Adapts local boundary and lens rigidity near a curved simple negatively curved background to a small 3D hyperbolic ball in the shifted upper-half-space model of H^3 with explicit C^18 smallness threshold delta > 0 and compactly supported perturbations inside closedBall 0 r (0 < r < rho <= 1/4).
 - title: Area minimizers and boundary rigidity of almost hyperbolic metrics
   authors:
   - Dmitri Burago
@@ -34,10 +34,18 @@ sources:
   location: Duke Mathematical Journal 162 (2013), no. 7, 1205-1248; doi:10.1215/00127094-2142529
   relationship: adapts
   author_endorsement: n/a
-  note: Proves local boundary rigidity for metrics C^18-close to the 3D hyperbolic background g_0 on a small ball closedBall 0 rho (rho <= 1/4) with perturbations supported in closedBall 0 r, via curved vertical lens rigidity, semigeodesic gauge reduction, and near-hyperbolic absence of conjugate points.
+  note: Proves local boundary and lens rigidity for metrics C^18-close to the 3D hyperbolic background g_0 on a small ball closedBall 0 rho (rho <= 1/4) with perturbations supported in closedBall 0 r.
+- title: Sur la rigidite imposee par la longueur des geodesiques
+  authors:
+  - Rene Michel
+  type: paper
+  location: Inventiones Mathematicae 65 (1981), no. 1, 71-83; doi:10.1007/BF01389295
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the equivalence between geodesic lens data (scattering relation and travel times) and boundary distance functions for simple metrics on strictly convex hyperbolic balls.
 completeness:
   scope: complete
-  note: Both comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -53,11 +61,11 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: cloud Linux VM
-    prompting_notes: Formalized the shifted upper-half-space 3D hyperbolic background, polar-map inversion and ray upper bounds, near-hyperbolic convexity and non-trapping, absence of conjugate points near H^3, sphere first variation, ball vertical lens rigidity, semigeodesic gauge smallness, the unconditional local boundary rigidity theorem, and a non-trivial shear witness g != g_0.
+    prompting_notes: Formalized the shifted upper-half-space 3D hyperbolic background, near-hyperbolic convexity and absence of conjugate points, sphere first variation, ball vertical lens rigidity, semigeodesic gauge smallness, boundary-distance <-> lens-data equivalence, and non-trivial shear witnesses g != g_0 for both boundary and lens rigidity.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
-  divergences: 'None between Palomar.Challenge and Palomar.Solution. Compared to the full generality of Stefanov-Uhlmann (2005) (generic simple manifolds) and Burago-Ivanov (2013) (arbitrary almost-hyperbolic domains in C^2), this theorem proves local boundary rigidity for a small ball closedBall 0 rho (0 < r < rho <= 1/4) in 3D hyperbolic space H^3 with smooth perturbations supported in closedBall 0 r and C^18 closeness of the inverse cometric G to G_0.'
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Proves both local boundary distance rigidity and local geodesic lens rigidity for a small ball closedBall 0 rho (0 < r < rho <= 1/4) in 3D hyperbolic space H^3 with smooth perturbations supported in closedBall 0 r and C^18 closeness of the inverse cometric G to G_0.'
 review:
   status: self-assessed
   reviewers:
@@ -66,15 +74,25 @@ review:
 alignment:
   namespace: LocalBoundaryRigidityHypBall3DChallenge
   statements:
-  - source: Local boundary rigidity of a small 3D hyperbolic ball (curved background, zero named hypotheses)
+  - source: Local boundary rigidity of a small 3D hyperbolic ball (zero named hypotheses)
     lean: LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d
     module: Palomar.Solution
     status: proved
     note: Delegates directly to LocalBoundaryRigidityHypBallFinal3D.local_boundary_rigidity_hyperbolic_ball_final.
-  - source: Non-trivial shear witness (g != g_0) at the theorem's own delta
+  - source: Non-trivial shear witness (g != g_0) for hyperbolic ball local boundary rigidity
     lean: LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d_nonvacuous
     module: Palomar.Solution
     status: proved
     note: Delegates directly to LocalBoundaryRigidityHypBallFinal3D.local_boundary_rigidity_hyperbolic_ball_final_nonvacuous.
+  - source: Local lens rigidity of a small 3D hyperbolic ball (zero named hypotheses)
+    lean: LocalBoundaryRigidityHypBall3DChallenge.local_lens_rigidity_hyperbolic_ball_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LensRigidityHypBall3D.local_lens_rigidity_hyperbolic_ball via hamFlowEps_eq.
+  - source: Non-trivial shear witness (g != g_0) for hyperbolic ball local lens rigidity
+    lean: LocalBoundaryRigidityHypBall3DChallenge.local_lens_rigidity_hyperbolic_ball_3d_nonvacuous
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LensRigidityHypBall3D.local_lens_rigidity_hyperbolic_ball_nonvacuous.
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 related_formalizations: []
