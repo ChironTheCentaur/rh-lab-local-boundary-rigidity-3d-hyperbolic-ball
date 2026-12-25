@@ -8,7 +8,6 @@
   "definition_names": [
     "LocalBoundaryRigidityHypBall3DChallenge.Ed",
     "LocalBoundaryRigidityHypBall3DChallenge.AnisoMatR",
-    "LocalBoundaryRigidityHypBall3DChallenge.IsCometric",
     "LocalBoundaryRigidityHypBall3DChallenge.conformalCometric",
     "LocalBoundaryRigidityHypBall3DChallenge.heightCometric",
     "LocalBoundaryRigidityHypBall3DChallenge.hypTau",
