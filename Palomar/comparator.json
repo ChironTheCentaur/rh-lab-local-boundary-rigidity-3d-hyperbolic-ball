@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d",
+    "LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d_nonvacuous"
+  ],
+  "definition_names": [
+    "LocalBoundaryRigidityHypBall3DChallenge.Ed",
+    "LocalBoundaryRigidityHypBall3DChallenge.AnisoMatR",
+    "LocalBoundaryRigidityHypBall3DChallenge.IsCometric",
+    "LocalBoundaryRigidityHypBall3DChallenge.conformalCometric",
+    "LocalBoundaryRigidityHypBall3DChallenge.heightCometric",
+    "LocalBoundaryRigidityHypBall3DChallenge.hypTau",
+    "LocalBoundaryRigidityHypBall3DChallenge.hypSigma",
+    "LocalBoundaryRigidityHypBall3DChallenge.hypRate",
+    "LocalBoundaryRigidityHypBall3DChallenge.hypProfile",
+    "LocalBoundaryRigidityHypBall3DChallenge.hypMu",
+    "LocalBoundaryRigidityHypBall3DChallenge.expConformalMetric",
+    "LocalBoundaryRigidityHypBall3DChallenge.clmToMat",
+    "LocalBoundaryRigidityHypBall3DChallenge.riemSpeed",
+    "LocalBoundaryRigidityHypBall3DChallenge.riemCurveLen",
+    "LocalBoundaryRigidityHypBall3DChallenge.pullbackMetric",
+    "LocalBoundaryRigidityHypBall3DChallenge.AdmissibleCurve",
+    "LocalBoundaryRigidityHypBall3DChallenge.riemDist"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

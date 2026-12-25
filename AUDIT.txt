@@ -1,0 +1,2 @@
+#print axioms LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d
+#print axioms LocalBoundaryRigidityHypBall3DChallenge.local_boundary_rigidity_hyperbolic_ball_3d_nonvacuous

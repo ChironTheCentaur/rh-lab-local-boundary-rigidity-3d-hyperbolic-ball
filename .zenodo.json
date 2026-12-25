@@ -1,0 +1,18 @@
+{
+  "title": "Local Boundary Rigidity of a Small 3D Hyperbolic Ball in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "boundary rigidity",
+    "hyperbolic geometry",
+    "Riemannian geometry",
+    "inverse problems"
+  ]
+}
